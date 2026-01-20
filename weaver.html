@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Weaver | Wonder Works</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mint': '#4db8a8',
+                        'mint-light': '#7fcec2',
+                        'mint-dark': '#3a9a8c',
+                        'purple': '#6b4c9a',
+                        'purple-light': '#8a6bb8',
+                        'purple-dark': '#553d7a',
+                        'peach': '#e8956d',
+                        'sunny': '#f5d96b',
+                    },
+                    fontFamily: {
+                        'nunito': ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        .magic-gradient {
+            background: linear-gradient(135deg, #6b4c9a 0%, #4db8a8 50%, #6b4c9a 100%);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .preview-blur { filter: blur(8px); user-select: none; }
+        .typing-animation::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        .sensory-tag { transition: all 0.2s; }
+        .sensory-tag:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="Logo.svg" alt="Wonder Works" class="h-12">
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-gray-600 hover:text-purple transition">Home</a>
+                <a href="shop.html" class="text-gray-600 hover:text-purple transition">Shop Classics</a>
+                <a href="weaver.html" class="text-purple font-bold">Story Weaver</a>
+                <a href="about.html" class="text-gray-600 hover:text-purple transition">Our Mission</a>
+            </div>
+            <a href="shop.html" class="bg-purple hover:bg-purple-dark text-white px-6 py-2 rounded-full font-bold transition">
+                Shop Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-8 magic-gradient text-white relative overflow-hidden">
+        <img src="weaver-magic.png" alt="Story Weaver Magic" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay">
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="inline-block bg-white/20 px-4 py-2 rounded-full font-semibold text-sm mb-6">
+                AI-Powered Custom Stories
+            </div>
+            <h1 class="text-5xl font-black mb-4">Story Weaver</h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                Create a personalised sensory story for your child. Our AI weaves tales featuring 4 tactile textures from our sensory collection.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main App -->
+    <section class="py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-8">
+
+                <!-- Left: Input Form -->
+                <div class="space-y-6">
+                    <!-- Step 1: Child Details -->
+                    <div class="bg-white rounded-3xl p-8 shadow-lg">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-purple text-white rounded-full flex items-center justify-center font-bold">1</div>
+                            <h2 class="text-2xl font-bold text-purple">Tell Us About Your Child</h2>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Child's Name</label>
+                                <input type="text" id="child-name" placeholder="e.g., Luna" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-mint focus:outline-none transition">
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Age</label>
+                                <select id="child-age" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-mint focus:outline-none transition">
+                                    <option value="">Select age</option>
+                                    <option value="3">3 years</option>
+                                    <option value="4">4 years</option>
+                                    <option value="5">5 years</option>
+                                    <option value="6">6 years</option>
+                                    <option value="7">7 years</option>
+                                    <option value="8">8+ years</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Interests (select up to 3)</label>
+                                <div class="flex flex-wrap gap-2" id="interests-container">
+                                    <button type="button" data-interest="dinosaurs" class="interest-tag px-4 py-2 rounded-full border-2 border-gray-200 hover:border-mint transition">🦖 Dinosaurs</button>
+                                    <button type="button" data-interest="space" class="interest-tag px-4 py-2 rounded-full border-2 border-gray-200 hover:border-mint transition">🚀 Space</button>
+                                    <button type="button" data-interest="animals" class="interest-tag px-4 py-2 rounded-full border-2 border-gray-200 hover:border-mint transition">🐾 Animals</button>
+                                    <button type="button" data-interest="ocean" class="interest-tag px-4 py-2 rounded-full border-2 border-gray-200 hover:border-mint transition">🌊 Ocean</button>
+                                    <button type="button" data-interest="fairy-tales" class="interest-tag px-4 py-2 rounded-full border-2 border-gray-200 hover:border-mint transition">🧚 Fairy Tales</button>
+                                    <button type="button" data-interest="vehicles" class="interest-tag px-4 py-2 rounded-full border-2 border-gray-200 hover:border-mint transition">🚗 Vehicles</button>
+                                    <button type="button" data-interest="nature" class="interest-tag px-4 py-2 rounded-full border-2 border-gray-200 hover:border-mint transition">🌳 Nature</button>
+                                    <button type="button" data-interest="superheroes" class="interest-tag px-4 py-2 rounded-full border-2 border-gray-200 hover:border-mint transition">🦸 Superheroes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Story Theme -->
+                    <div class="bg-white rounded-3xl p-8 shadow-lg">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-purple text-white rounded-full flex items-center justify-center font-bold">2</div>
+                            <h2 class="text-2xl font-bold text-purple">Choose Your Theme</h2>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <button type="button" data-theme="adventure" class="theme-card p-6 rounded-2xl border-2 border-gray-200 hover:border-mint text-center transition">
+                                <span class="text-4xl">🗺️</span>
+                                <p class="font-bold text-purple mt-2">Adventure</p>
+                            </button>
+                            <button type="button" data-theme="bedtime" class="theme-card p-6 rounded-2xl border-2 border-gray-200 hover:border-mint text-center transition">
+                                <span class="text-4xl">🌙</span>
+                                <p class="font-bold text-purple mt-2">Bedtime</p>
+                            </button>
+                            <button type="button" data-theme="friendship" class="theme-card p-6 rounded-2xl border-2 border-gray-200 hover:border-mint text-center transition">
+                                <span class="text-4xl">🤝</span>
+                                <p class="font-bold text-purple mt-2">Friendship</p>
+                            </button>
+                            <button type="button" data-theme="courage" class="theme-card p-6 rounded-2xl border-2 border-gray-200 hover:border-mint text-center transition">
+                                <span class="text-4xl">💪</span>
+                                <p class="font-bold text-purple mt-2">Courage</p>
+                            </button>
+                        </div>
+
+                        <div class="mt-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Special Request (optional)</label>
+                            <textarea id="special-request" placeholder="e.g., Include their pet dog named Max, or a lesson about sharing..." rows="3" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-mint focus:outline-none transition resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button onclick="generateStory()" id="generate-btn" class="w-full bg-gradient-to-r from-purple to-mint hover:from-purple-dark hover:to-mint-dark text-white py-4 rounded-2xl font-bold text-xl transition shadow-lg">
+                        🪄 Weave My Story
+                    </button>
+                </div>
+
+                <!-- Right: Preview & Output -->
+                <div class="space-y-6">
+                    <!-- Chameleon 10 Info -->
+                    <div class="bg-gradient-to-br from-purple/10 to-mint/10 rounded-3xl p-6">
+                        <h3 class="font-bold text-purple mb-3">📦 Sensory Items In Your Story</h3>
+                        <p class="text-gray-600 text-sm mb-4">Your story will incorporate these sensory items:</p>
+                        <div class="flex flex-wrap gap-2" id="story-items">
+                            <span class="sensory-tag bg-white px-3 py-1 rounded-full text-sm text-gray-400">Generate a story to see items...</span>
+                        </div>
+                    </div>
+
+                    <!-- Story Preview -->
+                    <div class="bg-white rounded-3xl p-8 shadow-lg min-h-96">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold text-purple">Story Preview</h2>
+                            <span id="preview-badge" class="bg-gray-100 text-gray-500 px-3 py-1 rounded-full text-sm hidden">Page 1 of 5</span>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="empty-state" class="text-center py-12">
+                            <span class="text-8xl">📖</span>
+                            <p class="text-gray-400 mt-4">Your personalised story will appear here</p>
+                            <p class="text-gray-300 text-sm mt-2">Fill in the details and click "Weave My Story"</p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loading-state" class="text-center py-12 hidden">
+                            <div class="inline-block animate-spin text-6xl">🪄</div>
+                            <p class="text-purple font-bold mt-4 typing-animation">Weaving your story</p>
+                            <p class="text-gray-400 text-sm mt-2">Our AI is crafting something magical...</p>
+                        </div>
+
+                        <!-- Story Preview (Blurred) -->
+                        <div id="story-preview" class="hidden">
+                            <div id="preview-content" class="prose max-w-none">
+                                <!-- Story content injected here -->
+                            </div>
+
+                            <!-- Unlock CTA -->
+                            <div id="unlock-overlay" class="mt-8 bg-gradient-to-t from-white via-white to-transparent pt-12 -mt-12 relative">
+                                <div class="bg-purple/5 rounded-2xl p-6 text-center border-2 border-dashed border-purple/30">
+                                    <span class="text-4xl">🔒</span>
+                                    <h3 class="text-xl font-bold text-purple mt-2">Unlock Full Story</h3>
+                                    <p class="text-gray-600 mt-2 mb-4">Pay £4.99 to download your complete personalised story as a PDF</p>
+                                    <button onclick="unlockStory()" class="bg-purple hover:bg-purple-dark text-white px-8 py-3 rounded-full font-bold transition">
+                                        Unlock for £4.99
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Unlocked Story -->
+                        <div id="story-unlocked" class="hidden">
+                            <div id="full-story-content" class="prose max-w-none">
+                                <!-- Full story content -->
+                            </div>
+
+                            <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                                <button onclick="downloadPDF()" class="flex-1 bg-mint hover:bg-mint-dark text-white py-3 rounded-full font-bold transition flex items-center justify-center gap-2">
+                                    📥 Download PDF
+                                </button>
+                                <button onclick="orderBespokeBox()" class="flex-1 bg-purple hover:bg-purple-dark text-white py-3 rounded-full font-bold transition flex items-center justify-center gap-2">
+                                    📦 Order Bespoke Box - £39.99
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Items You'll Need -->
+                    <div id="items-needed" class="bg-sunny/20 rounded-3xl p-6 hidden">
+                        <h3 class="font-bold text-purple mb-3">🏠 Items You'll Need at Home</h3>
+                        <p class="text-gray-600 text-sm mb-4">For the digital version, gather these from around your home:</p>
+                        <ul id="home-items-list" class="space-y-2">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-purple mb-4">How Story Weaver Works</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">✏️</span>
+                    </div>
+                    <h3 class="font-bold text-purple mb-2">1. Enter Details</h3>
+                    <p class="text-gray-600 text-sm">Tell us your child's name, age, and interests</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-mint/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">🪄</span>
+                    </div>
+                    <h3 class="font-bold text-purple mb-2">2. AI Weaves</h3>
+                    <p class="text-gray-600 text-sm">Our AI creates a unique 5-page sensory story</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-peach/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">👀</span>
+                    </div>
+                    <h3 class="font-bold text-purple mb-2">3. Preview</h3>
+                    <p class="text-gray-600 text-sm">See the first page free before you buy</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-sunny/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">📥</span>
+                    </div>
+                    <h3 class="font-bold text-purple mb-2">4. Download</h3>
+                    <p class="text-gray-600 text-sm">Pay £4.99 to download your PDF story</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-purple text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="Logo.svg" alt="Wonder Works" class="h-12 brightness-0 invert mb-4">
+                    <p class="opacity-80">Sensory stories that bridge imagination and touch.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="shop.html" class="hover:opacity-100">The Classics</a></li>
+                        <li><a href="weaver.html" class="hover:opacity-100">Story Weaver</a></li>
+                        <li><a href="#" class="hover:opacity-100">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">About</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="about.html" class="hover:opacity-100">Our Mission</a></li>
+                        <li><a href="#" class="hover:opacity-100">Charity Partners</a></li>
+                        <li><a href="#" class="hover:opacity-100">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="#" class="hover:opacity-100">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:opacity-100">Terms of Service</a></li>
+                        <li><a href="#" class="hover:opacity-100">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 mt-8 pt-8 text-center opacity-60">
+                <p>&copy; 2025 Wonder Works. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="weaver.js"></script>
+</body>
+</html>

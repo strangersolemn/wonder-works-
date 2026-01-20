@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Classics | Wonder Works</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mint': '#4db8a8',
+                        'mint-light': '#7fcec2',
+                        'mint-dark': '#3a9a8c',
+                        'purple': '#6b4c9a',
+                        'purple-light': '#8a6bb8',
+                        'purple-dark': '#553d7a',
+                        'peach': '#e8956d',
+                        'sunny': '#f5d96b',
+                    },
+                    fontFamily: {
+                        'nunito': ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        .product-card:hover { transform: translateY(-8px); }
+        .product-card:hover .product-image { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="Logo.svg" alt="Wonder Works" class="h-12">
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-gray-600 hover:text-purple transition">Home</a>
+                <a href="shop.html" class="text-purple font-bold">Shop Classics</a>
+                <a href="weaver.html" class="text-gray-600 hover:text-purple transition">Story Weaver</a>
+                <a href="about.html" class="text-gray-600 hover:text-purple transition">Our Mission</a>
+            </div>
+            <button onclick="toggleCart()" class="relative bg-purple hover:bg-purple-dark text-white px-6 py-2 rounded-full font-bold transition">
+                Cart <span id="cart-count" class="bg-mint text-white text-xs px-2 py-1 rounded-full ml-2">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-purple/10 to-mint/10">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-5xl font-black text-purple mb-4">The Classics Collection</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Pre-printed sensory books with 4 tactile textures built into every page. Each book is a complete sensory adventure.
+            </p>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Filter bar -->
+            <div class="flex flex-wrap justify-between items-center mb-12">
+                <div class="flex gap-4">
+                    <button class="bg-purple text-white px-6 py-2 rounded-full font-bold">All</button>
+                    <button class="bg-white text-gray-600 px-6 py-2 rounded-full font-bold hover:bg-purple hover:text-white transition">Adventure</button>
+                    <button class="bg-white text-gray-600 px-6 py-2 rounded-full font-bold hover:bg-purple hover:text-white transition">Everyday</button>
+                    <button class="bg-white text-gray-600 px-6 py-2 rounded-full font-bold hover:bg-purple hover:text-white transition">Comfort</button>
+                </div>
+                <p class="text-gray-500">3 products</p>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid md:grid-cols-3 gap-8" id="products-grid">
+                <!-- Deep Space Adventure -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative overflow-hidden">
+                        <img src="finrt cover idea.JPG" alt="Deep Space Adventure" class="product-image w-full h-72 object-cover transition duration-300">
+                        <span class="absolute top-4 left-4 bg-mint text-white text-sm px-3 py-1 rounded-full font-bold">Bestseller</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-mint text-sm font-bold">Adventure</span>
+                        <h3 class="text-2xl font-bold text-purple mt-1">Deep Space Adventure</h3>
+                        <p class="text-gray-600 mt-2 mb-4">
+                            Blast off on a tactile journey through the cosmos. Feel the rough surface of asteroids and the soft clouds of distant planets.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-3xl font-black text-purple">£24.99</span>
+                                <span class="text-gray-400 text-sm ml-2">+ shipping</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button onclick="addToCart('deep-space', 'Deep Space Adventure', 24.99)" class="flex-1 bg-purple hover:bg-purple-dark text-white py-3 rounded-full font-bold transition">
+                                Add to Cart
+                            </button>
+                            <button onclick="quickView('deep-space')" class="bg-gray-100 hover:bg-gray-200 text-purple px-4 py-3 rounded-full transition">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The First Day of School -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative overflow-hidden">
+                        <img src="school-cover.png" alt="The First Day of School" class="product-image w-full h-72 object-cover transition duration-300">
+                        <span class="absolute top-4 left-4 bg-peach text-white text-sm px-3 py-1 rounded-full font-bold">New</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-peach text-sm font-bold">Everyday</span>
+                        <h3 class="text-2xl font-bold text-purple mt-1">The First Day of School</h3>
+                        <p class="text-gray-600 mt-2 mb-4">
+                            Ease first-day nerves with familiar textures. From the smooth lunchbox to the fuzzy backpack strap.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-3xl font-black text-purple">£24.99</span>
+                                <span class="text-gray-400 text-sm ml-2">+ shipping</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button onclick="addToCart('school', 'The First Day of School', 24.99)" class="flex-1 bg-purple hover:bg-purple-dark text-white py-3 rounded-full font-bold transition">
+                                Add to Cart
+                            </button>
+                            <button onclick="quickView('school')" class="bg-gray-100 hover:bg-gray-200 text-purple px-4 py-3 rounded-full transition">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Lost Teddy -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative overflow-hidden">
+                        <img src="teddy-cover.png" alt="The Lost Teddy" class="product-image w-full h-72 object-cover transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-mint text-sm font-bold">Comfort</span>
+                        <h3 class="text-2xl font-bold text-purple mt-1">The Lost Teddy</h3>
+                        <p class="text-gray-600 mt-2 mb-4">
+                            A heartwarming tale of friendship and finding your way home. Soft, comforting textures throughout.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-3xl font-black text-purple">£24.99</span>
+                                <span class="text-gray-400 text-sm ml-2">+ shipping</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button onclick="addToCart('teddy', 'The Lost Teddy', 24.99)" class="flex-1 bg-purple hover:bg-purple-dark text-white py-3 rounded-full font-bold transition">
+                                Add to Cart
+                            </button>
+                            <button onclick="quickView('teddy')" class="bg-gray-100 hover:bg-gray-200 text-purple px-4 py-3 rounded-full transition">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's in the Box -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-purple mb-4">What's in Every Box?</h2>
+                <p class="text-xl text-gray-600">Each Classic comes complete with everything you need</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-gradient-to-br from-purple/10 to-mint/10 rounded-3xl p-12">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl p-6 text-center shadow-md">
+                            <span class="text-4xl">📖</span>
+                            <p class="font-bold text-purple mt-2">Hardcover Book</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 text-center shadow-md">
+                            <span class="text-4xl">🎁</span>
+                            <p class="font-bold text-purple mt-2">4 Sensory Textures</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 text-center shadow-md">
+                            <span class="text-4xl">📋</span>
+                            <p class="font-bold text-purple mt-2">Story Guide</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 text-center shadow-md">
+                            <span class="text-4xl">💝</span>
+                            <p class="font-bold text-purple mt-2">Keepsake Box</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-mint text-xl">✓</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-purple text-lg">Premium Quality Print</h3>
+                            <p class="text-gray-600">Thick, durable pages designed for little hands</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-mint text-xl">✓</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-purple text-lg">Curated Sensory Items</h3>
+                            <p class="text-gray-600">Each item matches specific moments in the story</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-mint text-xl">✓</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-purple text-lg">Parent's Guide Included</h3>
+                            <p class="text-gray-600">Tips for engaging different sensory learners</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-peach/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-peach text-xl">♥</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-purple text-lg">Charity Contribution</h3>
+                            <p class="text-gray-600">Each purchase helps donate books to schools</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-purple">Your Cart</h2>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto">
+                <div class="text-center text-gray-400 py-12">
+                    <span class="text-6xl">🛒</span>
+                    <p class="mt-4">Your cart is empty</p>
+                </div>
+            </div>
+
+            <div class="border-t pt-6 mt-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-gray-600">Subtotal</span>
+                    <span id="cart-total" class="text-2xl font-bold text-purple">£0.00</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-purple hover:bg-purple-dark text-white py-4 rounded-full font-bold transition">
+                    Checkout
+                </button>
+                <p class="text-center text-gray-400 text-sm mt-4">Shipping calculated at checkout</p>
+            </div>
+        </div>
+    </div>
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 hidden z-40" onclick="toggleCart()"></div>
+
+    <!-- Footer -->
+    <footer class="bg-purple text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="Logo.svg" alt="Wonder Works" class="h-12 brightness-0 invert mb-4">
+                    <p class="opacity-80">Sensory stories that bridge imagination and touch.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="shop.html" class="hover:opacity-100">The Classics</a></li>
+                        <li><a href="weaver.html" class="hover:opacity-100">Story Weaver</a></li>
+                        <li><a href="#" class="hover:opacity-100">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">About</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="about.html" class="hover:opacity-100">Our Mission</a></li>
+                        <li><a href="#" class="hover:opacity-100">Charity Partners</a></li>
+                        <li><a href="#" class="hover:opacity-100">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="#" class="hover:opacity-100">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:opacity-100">Terms of Service</a></li>
+                        <li><a href="#" class="hover:opacity-100">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 mt-8 pt-8 text-center opacity-60">
+                <p>&copy; 2025 Wonder Works. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

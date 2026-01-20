@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonder Works | Sensory Stories That Bridge Imagination and Touch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mint': '#4db8a8',
+                        'mint-light': '#7fcec2',
+                        'mint-dark': '#3a9a8c',
+                        'purple': '#6b4c9a',
+                        'purple-light': '#8a6bb8',
+                        'purple-dark': '#553d7a',
+                        'peach': '#e8956d',
+                        'sunny': '#f5d96b',
+                    },
+                    fontFamily: {
+                        'nunito': ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        .hero-blob {
+            background: linear-gradient(135deg, #4db8a8 0%, #6b4c9a 100%);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: blob 8s ease-in-out infinite;
+        }
+        @keyframes blob {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        .float { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .sensory-card:hover { transform: translateY(-8px) scale(1.02); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="Logo.svg" alt="Wonder Works" class="h-12">
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-purple font-bold">Home</a>
+                <a href="shop.html" class="text-gray-600 hover:text-purple transition">Shop Classics</a>
+                <a href="weaver.html" class="text-gray-600 hover:text-purple transition">Story Weaver</a>
+                <a href="about.html" class="text-gray-600 hover:text-purple transition">Our Mission</a>
+            </div>
+            <a href="shop.html" class="bg-purple hover:bg-purple-dark text-white px-6 py-2 rounded-full font-bold transition">
+                Shop Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-24 flex items-center relative overflow-hidden">
+        <div class="absolute top-20 right-0 w-96 h-96 hero-blob opacity-20"></div>
+        <div class="absolute bottom-20 left-10 w-64 h-64 hero-blob opacity-10"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-block bg-mint/10 text-mint px-4 py-2 rounded-full font-semibold text-sm">
+                    Tactile Narratives for Little Explorers
+                </div>
+                <h1 class="text-5xl md:text-6xl font-black text-purple leading-tight">
+                    Stories You Can
+                    <span class="text-mint">Feel</span>
+                </h1>
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    Wonder Works creates sensory-first stories that bridge the gap between imagination and physical sensation. Perfect for all children, especially those with sensory processing needs.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="shop.html" class="bg-purple hover:bg-purple-dark text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-lg shadow-purple/30">
+                        Explore Classics
+                    </a>
+                    <a href="weaver.html" class="bg-mint hover:bg-mint-dark text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-lg shadow-mint/30">
+                        Create Your Own
+                    </a>
+                </div>
+                <div class="flex items-center gap-6 pt-4">
+                    <div class="flex -space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-peach flex items-center justify-center text-white font-bold">S</div>
+                        <div class="w-10 h-10 rounded-full bg-sunny flex items-center justify-center text-purple font-bold">K</div>
+                        <div class="w-10 h-10 rounded-full bg-mint flex items-center justify-center text-white font-bold">M</div>
+                    </div>
+                    <p class="text-gray-500 text-sm">
+                        <span class="font-bold text-purple">2,000+</span> books donated to schools
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative">
+                <img src="hero-product.png" alt="Wonder Works Book and Sensory Kit" class="rounded-3xl shadow-2xl float w-full max-w-lg mx-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-purple mb-4">How Wonder Works... Works</h2>
+                <p class="text-xl text-gray-600">Three simple ways to bring stories to life</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Classics -->
+                <div class="bg-gradient-to-br from-purple/5 to-mint/5 rounded-3xl p-8 text-center sensory-card transition duration-300">
+                    <div class="w-20 h-20 bg-purple/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">📦</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-purple mb-4">The Classics</h3>
+                    <p class="text-gray-600 mb-6">
+                        Pre-printed sensory books with 4 curated sensory items built in. Ready to ship, ready to explore.
+                    </p>
+                    <p class="text-3xl font-black text-mint">£24.99</p>
+                    <a href="shop.html" class="inline-block mt-4 text-purple font-bold hover:underline">Browse Collection →</a>
+                </div>
+
+                <!-- Digital Weaver -->
+                <div class="bg-gradient-to-br from-mint/5 to-purple/5 rounded-3xl p-8 text-center sensory-card transition duration-300 border-2 border-mint">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-mint text-white px-4 py-1 rounded-full text-sm font-bold">
+                        Most Popular
+                    </div>
+                    <div class="w-20 h-20 bg-mint/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🪄</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-purple mb-4">Digital Weaver</h3>
+                    <p class="text-gray-600 mb-6">
+                        AI-generated custom story as a PDF. Use items you already have at home from our guide.
+                    </p>
+                    <p class="text-3xl font-black text-mint">£4.99</p>
+                    <a href="weaver.html" class="inline-block mt-4 text-purple font-bold hover:underline">Create Story →</a>
+                </div>
+
+                <!-- Bespoke Box -->
+                <div class="bg-gradient-to-br from-peach/5 to-sunny/5 rounded-3xl p-8 text-center sensory-card transition duration-300">
+                    <div class="w-20 h-20 bg-peach/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🎁</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-purple mb-4">Bespoke Box</h3>
+                    <p class="text-gray-600 mb-6">
+                        Your custom AI story, professionally printed and shipped with the full sensory kit.
+                    </p>
+                    <p class="text-3xl font-black text-mint">£39.99</p>
+                    <a href="weaver.html" class="inline-block mt-4 text-purple font-bold hover:underline">Start Creating →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Chameleon 10 -->
+    <section class="py-24 bg-gradient-to-br from-purple to-mint text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4">The Chameleon 10</h2>
+                <p class="text-xl opacity-90">Our library of sensory textures - each book features 4 items from this collection</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6" id="chameleon-items">
+                <!-- Items populated by JS -->
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-lg opacity-80">
+                    Each book features 4 carefully chosen items from this set, creating a consistent yet magical experience.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charity Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-block bg-peach/10 text-peach px-4 py-2 rounded-full font-semibold text-sm mb-6">
+                        Our Heart
+                    </div>
+                    <h2 class="text-4xl font-black text-purple mb-6">Stories for Every Child</h2>
+                    <p class="text-xl text-gray-600 mb-6 leading-relaxed">
+                        For every Bespoke Box sold, we donate a Classic sensory book to a school in need. Because every child deserves stories they can feel.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-gray-50 rounded-2xl p-6 text-center">
+                            <p class="text-4xl font-black text-mint">2,147</p>
+                            <p class="text-gray-600">Books Donated</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-6 text-center">
+                            <p class="text-4xl font-black text-purple">89</p>
+                            <p class="text-gray-600">Schools Reached</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg">
+                    <img src="charity-schools.png" alt="Wonder Works in Schools" class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-black text-purple mb-6">Ready to Create Magic?</h2>
+            <p class="text-xl text-gray-600 mb-8">
+                Start with a Classic or weave your own custom story today.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="shop.html" class="bg-purple hover:bg-purple-dark text-white px-8 py-4 rounded-full font-bold text-lg transition">
+                    Shop Classics
+                </a>
+                <a href="weaver.html" class="bg-mint hover:bg-mint-dark text-white px-8 py-4 rounded-full font-bold text-lg transition">
+                    Try Story Weaver
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-purple text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="Logo.svg" alt="Wonder Works" class="h-12 brightness-0 invert mb-4">
+                    <p class="opacity-80">Sensory stories that bridge imagination and touch.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="shop.html" class="hover:opacity-100">The Classics</a></li>
+                        <li><a href="weaver.html" class="hover:opacity-100">Story Weaver</a></li>
+                        <li><a href="#" class="hover:opacity-100">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">About</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="about.html" class="hover:opacity-100">Our Mission</a></li>
+                        <li><a href="#" class="hover:opacity-100">Charity Partners</a></li>
+                        <li><a href="#" class="hover:opacity-100">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="#" class="hover:opacity-100">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:opacity-100">Terms of Service</a></li>
+                        <li><a href="#" class="hover:opacity-100">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 mt-8 pt-8 text-center opacity-60">
+                <p>&copy; 2025 Wonder Works. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

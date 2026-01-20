@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Mission | Wonder Works</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mint': '#4db8a8',
+                        'mint-light': '#7fcec2',
+                        'mint-dark': '#3a9a8c',
+                        'purple': '#6b4c9a',
+                        'purple-light': '#8a6bb8',
+                        'purple-dark': '#553d7a',
+                        'peach': '#e8956d',
+                        'sunny': '#f5d96b',
+                    },
+                    fontFamily: {
+                        'nunito': ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="Logo.svg" alt="Wonder Works" class="h-12">
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-gray-600 hover:text-purple transition">Home</a>
+                <a href="shop.html" class="text-gray-600 hover:text-purple transition">Shop Classics</a>
+                <a href="weaver.html" class="text-gray-600 hover:text-purple transition">Story Weaver</a>
+                <a href="about.html" class="text-purple font-bold">Our Mission</a>
+            </div>
+            <a href="shop.html" class="bg-purple hover:bg-purple-dark text-white px-6 py-2 rounded-full font-bold transition">
+                Shop Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-peach/20 to-sunny/20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 class="text-5xl font-black text-purple mb-4">Our Mission</h1>
+            <p class="text-xl text-gray-600">
+                Bridging imagination and touch, one story at a time.
+            </p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="prose prose-lg max-w-none">
+                <div class="bg-white rounded-3xl p-8 md:p-12 shadow-lg mb-12">
+                    <h2 class="text-3xl font-bold text-purple mb-6">Why We Exist</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Every child experiences the world differently. For some, the rustle of pages and vivid illustrations are enough to spark imagination. For others—especially children with sensory processing needs—stories come alive through touch.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Wonder Works was born from a simple question: <strong class="text-purple">What if stories could be felt, not just read?</strong>
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        We create "Tactile Narratives"—carefully crafted stories paired with sensory items that bring each page to life. When a character walks across rough terrain, little fingers feel the sandpaper. When they wrap themselves in a cozy blanket, they touch soft faux fur.
+                    </p>
+                </div>
+
+                <!-- Values -->
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-purple/5 rounded-2xl p-6">
+                        <span class="text-4xl">🌈</span>
+                        <h3 class="text-xl font-bold text-purple mt-4 mb-2">Inclusive by Design</h3>
+                        <p class="text-gray-600 text-sm">
+                            Our stories are designed for all children, with special consideration for those with autism, ADHD, and sensory processing differences.
+                        </p>
+                    </div>
+                    <div class="bg-mint/5 rounded-2xl p-6">
+                        <span class="text-4xl">🤝</span>
+                        <h3 class="text-xl font-bold text-purple mt-4 mb-2">Community First</h3>
+                        <p class="text-gray-600 text-sm">
+                            We partner with occupational therapists, educators, and families to ensure our products truly serve those who need them.
+                        </p>
+                    </div>
+                    <div class="bg-peach/5 rounded-2xl p-6">
+                        <span class="text-4xl">💚</span>
+                        <h3 class="text-xl font-bold text-purple mt-4 mb-2">Sustainable Materials</h3>
+                        <p class="text-gray-600 text-sm">
+                            Our Chameleon 10 items are made from eco-friendly, child-safe materials that last through countless storytelling sessions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Charity -->
+                <div class="bg-gradient-to-br from-purple to-mint rounded-3xl p-8 md:p-12 text-white mb-12">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="text-center md:text-left flex-1">
+                            <h2 class="text-3xl font-bold mb-4">Stories for Every School</h2>
+                            <p class="opacity-90 mb-6">
+                                For every Bespoke Box sold, we donate a Classic sensory book to a school in need. Our goal? A sensory story corner in every primary school across the country.
+                            </p>
+                            <div class="flex flex-wrap gap-6">
+                                <div>
+                                    <p class="text-4xl font-black">2,147</p>
+                                    <p class="opacity-80">Books Donated</p>
+                                </div>
+                                <div>
+                                    <p class="text-4xl font-black">89</p>
+                                    <p class="opacity-80">Schools Reached</p>
+                                </div>
+                                <div>
+                                    <p class="text-4xl font-black">5,000+</p>
+                                    <p class="opacity-80">Children Impacted</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-9xl">🏫</div>
+                    </div>
+                </div>
+
+                <!-- The Chameleon 10 -->
+                <div class="bg-white rounded-3xl p-8 md:p-12 shadow-lg mb-12">
+                    <h2 class="text-3xl font-bold text-purple mb-6">The Chameleon 10</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Every Wonder Works story uses items from our carefully curated "Chameleon 10" collection. These ten sensory items were chosen by occupational therapists to provide a range of textures that support sensory exploration and regulation.
+                    </p>
+
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="chameleon-grid">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <p class="text-gray-500 text-sm mt-6 text-center">
+                        Each item adapts to multiple stories—that's why we call them Chameleon!
+                    </p>
+                </div>
+
+                <!-- Team -->
+                <div class="rounded-3xl overflow-hidden">
+                    <img src="team-mission.png" alt="The Wonder Works Team" class="w-full h-auto rounded-3xl shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-purple mb-4">Ready to Start the Adventure?</h2>
+            <p class="text-gray-600 mb-8">
+                Explore our Classic collection or create a custom story with Story Weaver.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="shop.html" class="bg-purple hover:bg-purple-dark text-white px-8 py-4 rounded-full font-bold transition">
+                    Shop Classics
+                </a>
+                <a href="weaver.html" class="bg-mint hover:bg-mint-dark text-white px-8 py-4 rounded-full font-bold transition">
+                    Try Story Weaver
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-purple text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="Logo.svg" alt="Wonder Works" class="h-12 brightness-0 invert mb-4">
+                    <p class="opacity-80">Sensory stories that bridge imagination and touch.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="shop.html" class="hover:opacity-100">The Classics</a></li>
+                        <li><a href="weaver.html" class="hover:opacity-100">Story Weaver</a></li>
+                        <li><a href="#" class="hover:opacity-100">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">About</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="about.html" class="hover:opacity-100">Our Mission</a></li>
+                        <li><a href="#" class="hover:opacity-100">Charity Partners</a></li>
+                        <li><a href="#" class="hover:opacity-100">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li><a href="#" class="hover:opacity-100">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:opacity-100">Terms of Service</a></li>
+                        <li><a href="#" class="hover:opacity-100">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 mt-8 pt-8 text-center opacity-60">
+                <p>&copy; 2025 Wonder Works. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Populate Chameleon 10 grid on about page
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('chameleon-grid');
+            if (grid && typeof CHAMELEON_10 !== 'undefined') {
+                grid.innerHTML = CHAMELEON_10.map(item => `
+                    <div class="bg-gray-50 rounded-xl p-4 text-center">
+                        <span class="text-2xl">${item.emoji}</span>
+                        <p class="font-semibold text-purple text-sm mt-2">${item.name}</p>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>
